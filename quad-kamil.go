@@ -5,24 +5,29 @@ import "fmt"
 func QuadA(x, y int) {
 	var i, j, row, col int
 
-	row = x
-	col = y
+	col = x
+	row = y
 
 	//
 	// https://www.tutorialgateway.org/go-program-to-print-hollow-rectangle-star-pattern/
 
 	for i = 0; i < row; i++ {
 		for j = 0; j < col; j++ {
-			//top left				bottom right					bottom left
+			//top left				bottom right					bottom left			  top right
 			if (i == 0 && j == 0) || (j == col-1 && i == row-1) || (i == row-1 && j == 0) || (i == 0 && j == col-1) {
-				fmt.Print("o ")
-				// fmt.Print("i is:", i)
+				fmt.Print("o")
+
+				//top and bottom walls
 			} else if i == 0 || i == row-1 {
-				fmt.Print("- ")
+				fmt.Print("-")
+
+				//left & right walls
 			} else if j == 0 || j == col-1 {
-				fmt.Print("| ")
+				fmt.Print("|")
 			} else {
-				fmt.Print("  ")
+
+				//imside of square
+				fmt.Print(" ")
 			}
 		}
 		fmt.Println()
