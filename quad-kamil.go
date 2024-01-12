@@ -17,8 +17,10 @@ func QuadA(x, y int) {
 			if (i == 0 && j == 0) || (j == col-1 && i == row-1) || (i == row-1 && j == 0) || (i == 0 && j == col-1) {
 				fmt.Print("o ")
 				// fmt.Print("i is:", i)
-			} else if i == 0 || i == row-1 || j == 0 || j == col-1 {
+			} else if i == 0 || i == row-1 {
 				fmt.Print("- ")
+			} else if j == 0 || j == col-1 {
+				fmt.Print("| ")
 			} else {
 				fmt.Print("  ")
 			}
